@@ -1,0 +1,11 @@
+{
+  "name": "avc-memory-masters",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AVC Memory Masters - हिंदी याददाश्त चैलेंज गेम",
+  "dependencies": {
+    "@capacitor/android": "^6.2.0",
+    "@capacitor/cli": "^6.2.0",
+    "@capacitor/core": "^6.2.0"
+  }
+}
