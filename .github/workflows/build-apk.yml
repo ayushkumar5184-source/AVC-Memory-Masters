@@ -1,0 +1,48 @@
+name: Build APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Code download karo
+        uses: actions/checkout@v4
+
+      - name: Node.js setup
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Java 17 setup
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Packages install karo
+        run: npm install
+
+      - name: Android project banao
+        run: |
+          npx cap add android
+          sed -i 's/<activity/<activity android:screenOrientation="portrait"/' android/app/src/main/AndroidManifest.xml
+          npx cap sync android
+
+      - name: APK build karo
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: APK ka naam badlo
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk AVC-Memory-Masters.apk
+
+      - name: APK upload karo
+        uses: actions/upload-artifact@v4
+        with:
+          name: AVC-Memory-Masters-APK
+          path: AVC-Memory-Masters.apk
